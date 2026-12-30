@@ -27,3 +27,8 @@ pipeline {
                         fs --scanners vuln,secret,misconfig \
                         --severity HIGH,CRITICAL \
                         "$WORKSPACE" || true
+                '''
+            }
+        }
+    }
+}
