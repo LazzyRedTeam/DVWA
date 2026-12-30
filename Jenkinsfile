@@ -19,5 +19,11 @@ pipeline {
                 '''
             }
         }
-    }
-}
+        stage('SCA - Trivy') {
+            steps {
+                echo 'SCA (Trivy) skani baslayir...'
+                sh '''
+                    docker run --rm --volumes-from jenkins aquasec/trivy:latest \
+                        fs --scanners vuln,secret,misconfig \
+                        --severity HIGH,CRITICAL \
+                        "$WORKSPACE" || true
